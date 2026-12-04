@@ -1,0 +1,11 @@
+<Project>
+  <Target Name="PublishLocalCrkwNuGetPackage"
+          AfterTargets="Pack"
+          Condition="'$(Configuration)' == 'Release' AND '$(IsPackable)' == 'true' AND Exists('$(LocalNuGetPublishDir)')">
+    <ItemGroup>
+      <_PackedFiles Include="$(PackageOutputPath)*.nupkg;$(PackageOutputPath)*.snupkg" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_PackedFiles)" DestinationFolder="$(LocalNuGetPublishDir)" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Crkw.Plugins publicado localmente en $(LocalNuGetPublishDir)" />
+  </Target>
+</Project>

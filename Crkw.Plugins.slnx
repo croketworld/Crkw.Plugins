@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Crkw.Plugins/Crkw.Plugins.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Crkw.Plugins.Tests/Crkw.Plugins.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,32 @@
+name: Publish Crkw.Plugins NuGet (GitHub Packages Private)
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - name: Restore & Build (Release)
+        run: dotnet build Crkw.Plugins.slnx -c Release
+      - name: Run Tests
+        run: dotnet test Crkw.Plugins.slnx -c Release --no-build
+      - name: Pack NuGet
+        run: dotnet pack src/Crkw.Plugins/Crkw.Plugins.csproj -c Release --no-build -o ./artifacts
+      - name: Push Private NuGet to GitHub Packages
+        run: |
+          dotnet nuget push "./artifacts/*.nupkg" `
+            --source "https://nuget.pkg.github.com/croketworld/index.json" `
+            --api-key "${{ secrets.GITHUB_TOKEN }}" `
+            --skip-duplicate

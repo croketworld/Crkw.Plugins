@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>true</IsPackable>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>Crkw.Plugins</PackageId>
+    <Description>Librería .NET 11 de CroketWorld para descubrir, descargar, importar, cargar en caliente y gestionar plugins DLL, Skills, MCP Servers, APIs HTTP y canales Web con autogeneración de contratos.</Description>
+    <PackageTags>croketworld;plugins;mcp;skills;ai;dotnet11;hotreload;codegen</PackageTags>
+  </PropertyGroup>
+</Project>
